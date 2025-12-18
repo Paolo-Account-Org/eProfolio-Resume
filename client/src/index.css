@@ -1,73 +1,219 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
-}
-
-
+/* Tailwind base + utilities — required for Tailwind utility classes used in JSX */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Design tokens and system variables */
+:root {
+  --bg-1:  #0f1724; /* deep navy */
+  --bg-2:  #0b1220; /* panel gradient */
+  --surface: #0f1724;
+  --card:   #ffffff;
+  --muted:  #94a3b8;
+  --text:   #e6eef8;
+  --accent: #2563eb; /* blue-600 */
+  --accent-2: #4f46e5; /* indigo */
+  --glass: rgba(255,255,255,0.04);
+  --radius: 12px;
+  --container-max: 1100px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html,body,#root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  font-size: 16px;
+  color: var(--text);
+  background: radial-gradient(1200px 400px at 10% 10%, rgba(79,70,229,0.08), transparent 10%),
+              linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+/* Lead paragraph style for hero */
+.lead {
+  color: rgba(230,238,248,0.95);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 0.8rem;
+}
+
+/* Page container */
+.container {
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Links & buttons */
+a { color: var(--accent); text-decoration: none; font-weight: 600; }
+a:hover { color: var(--accent-2); }
+
+button, .btn {
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  color: white;
+  box-shadow: 0 6px 18px rgba(31, 41, 55, 0.25);
+  transition: transform .16s ease, box-shadow .16s ease, opacity .12s ease;
+}
+button:hover, .btn:hover { transform: translateY(-2px); }
+
+/* Navbar */
+nav {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px rgba(2,6,23,0.55);
+}
+nav h1 { margin: 0; }
+
+/* Center the navbar inner container */
+.nav-inner { display: flex; align-items: center; justify-content: space-between; }
+
+/* Nav link styles and active state */
+.nav-link {
+  color: var(--text);
+  opacity: 0.92;
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color .18s ease, color .18s ease, transform .12s ease;
+}
+.nav-link:hover { color: var(--accent-2); background: rgba(79,70,229,0.04); }
+.nav-link.active { color: var(--accent); background: rgba(37,99,235,0.08); box-shadow: inset 0 -2px 0 rgba(37,99,235,0.06); }
+
+/* Focus outlines for accessibility */
+:focus-visible {
+  outline: 3px solid rgba(37,99,235,0.16);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* Make interactive controls keyboard friendly */
+a:focus-visible, button:focus-visible, .nav-link:focus-visible {
+  outline: 3px solid rgba(37,99,235,0.18);
+  outline-offset: 3px;
+}
+
+/* Right-side navbar controls spacing (resume + icons) */
+.nav-right { display:flex; align-items:center; gap:0.9rem; }
+.nav-right .btn { padding: 0.4rem 0.75rem; font-size: 0.92rem; }
+
+/* Dropdown menu for grouped GitHub links */
+.dropdown-menu {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid rgba(2,6,23,0.06);
+  min-width: 180px;
+}
+.dropdown-menu a { color: var(--text); text-decoration: none; display:block; font-weight:600; }
+.dropdown-menu a:hover { background: rgba(79,70,229,0.04); }
+
+/* Page section helper: centers section content and constrains width */
+.page-section { max-width: var(--container-max); margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; padding-top: 4rem; padding-bottom: 4rem; }
+
+/* Hero / top section (matches Tailwind classes used) */
+.bg-gray-900 {
+  background: linear-gradient(180deg, rgba(2,6,23,0.9), rgba(7,10,20,0.9));
+}
+.bg-gray-900 .text-4xl,
+.bg-gray-900 .text-6xl,
+.bg-gray-900 h1 {
+  color: var(--text);
+  text-shadow: 0 6px 30px rgba(15,23,42,0.6);
+}
+
+/* Project cards */
+
+/* Project / Experience cards: remove faint border and unify typography */
+.project-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: 0 12px 36px rgba(2,6,23,0.08);
+  transition: transform .28s ease, box-shadow .28s ease;
+  border: 1px solid rgba(2,6,23,0.04);
+}
+.project-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(2,6,23,0.12); }
+
+.project-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #0f1724;
+  margin: 0 0 0.35rem 0;
+}
+.project-desc {
+  margin: 0 0 0.75rem 0;
+  color: #0f1724;
+  font-size: 1rem;
+}
+.project-link { color: var(--accent); font-weight: 700; }
+
+
+/* Skills badges */
+#skills span,
+.skill-badge {
+  display: inline-block;
+  background: rgba(37,99,235,0.08);
+  color: #1e3a8a;
+  padding: 0.6rem 1rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 6px 18px rgba(37,99,235,0.06);
+}
+
+/* Tweak: make skill badges more neutral on project cards */
+.project-card .skill-badge { background: rgba(15,23,42,0.04); color: #0f1724; box-shadow: none; font-weight:600; }
+
+/* Skills logo (used in Skills.jsx) */
+.skills-logo {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 0.75rem auto;
+  display: block;
+  color: var(--accent-2);
+}
+
+/* Slightly larger section headings for prominence */
+section h2 { font-size: 1.9rem; }
+
+/* Buttons: add subtle outline on focus */
+.btn:focus-visible { box-shadow: 0 0 0 4px rgba(37,99,235,0.12); }
+
+/* Forms and small text */
+small, .muted { color: var(--muted); }
+
+/* Utility: centered section headings */
+section h2 { color: var(--text); }
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  :root { --container-max: calc(100% - 2rem); }
+  .container { padding-left: 1rem; padding-right: 1rem; }
+  .project-card { padding: 1.25rem; }
+  .skill-badge { padding: 0.5rem 0.8rem; font-size: 0.9rem; }
+}
+
+@media (prefers-color-scheme: light) {
+  :root { --bg-1: #f7fafc; --bg-2: #ffffff; --text: #07132a; --card: #ffffff; --muted:#64748b; }
+  body { background: linear-gradient(180deg, #ffffff, #f8fafc); }
+  #projects .grid > div { background: #ffffff; }
+}
+
+

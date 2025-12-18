@@ -35,8 +35,17 @@
 
 .card {
   padding: 2em;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 12px;
 }
 
 .read-the-docs {
   color: #888;
 }
+
+/* Helper: center main content sections */
+.main-section {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
