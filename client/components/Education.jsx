@@ -5,9 +5,21 @@ const education = [
     school: "Centennial College",
     program: "Software Engineering Technology",
     date: "In progress",
-    details: "Focused coursework in software development, databases, and AI-related projects."
+    details: "Focused coursework in software development, databases, and AI-related projects.",
+    courses: "AI Programming, Database Systems, Web Development, Software Design"
+
   }
 ];
+
+const college = [
+{
+  school: "Lemery College",
+  program: "Bachelor of Science in Information Technology",
+  date: "2015 - 2019",
+  details: "Studied core IT concepts including programming, networking, and database management.",
+  courses: "Programming, Networking, Database Management, Systems Analysis"
+}
+]
 
 export default function Education() {
   return (
@@ -19,6 +31,13 @@ export default function Education() {
             <h3 className="card-title">{e.program}</h3>
             <p className="card-subtitle">{e.school} • {e.date}</p>
             <p className="card-text">{e.details}</p>
+          </div>
+        ))}
+        {college.map((c, i) => (
+          <div key={i} className="card text-center">
+            <h3 className="card-title">{c.program}</h3>
+            <p className="card-subtitle">{c.school} • {c.date}</p>
+            <p className="card-text">{c.details}</p>
           </div>
         ))}
       </div>

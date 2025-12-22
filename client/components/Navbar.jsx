@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { NavLink, Link } from "react-router-dom";
+import Resume from "../src/assets/resume.pdf";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -30,7 +31,7 @@ export default function Navbar() {
 
         <div className="flex items-center space-x-4 nav-right">
           {/* Resume download: place `resume.pdf` under `client/public/assets/resume.pdf` to enable download at /assets/resume.pdf */}
-          <a href="/assets/resume.pdf" className="btn hidden md:inline-block" download aria-label="Download resume">Download Resume</a>
+          <a href={Resume} className="btn hidden md:inline-block" download aria-label="Download resume">Download Resume</a>
 
           {/* Group GitHub links into a single dropdown to save space */}
           <div className="relative" ref={dropdownRef}>

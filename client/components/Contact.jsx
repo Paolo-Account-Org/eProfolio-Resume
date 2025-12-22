@@ -14,7 +14,8 @@ export default function Contact() {
             padame@my.centennialcollege.ca
           </a>
         </p>
-        <p className="card-text">(437) 223-6656</p>
+        <p className="card-text">+1 (437) 223-6656 | +63 (966) 623-0289 </p> 
+        
       </div>
     </section>
   );
