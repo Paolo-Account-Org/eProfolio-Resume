@@ -41,21 +41,23 @@ const jobs = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-20 px-4 md:px-0 page-section">
-      <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">Experience</h2>
-      <div className="max-w-3xl mx-auto">
+    <section id="experience" className="page-section">
+      <h2 className="section-title">Experience</h2>
+      <div className="max-w-4xl mx-auto grid gap-6">
         {jobs.map((job, idx) => (
-          <div key={idx} className="mb-8 project-card">
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="project-title">{job.title}</h3>
-              <span className="muted">{job.date}</span>
+          <div key={idx} className="card">
+            <div className="flex flex-col md:flex-row md:justify-between items-center mb-2">
+              <h3 className="card-title">{job.title}</h3>
+              <span className="card-subtitle"><center>{job.date}</center></span>
             </div>
-            <div className="muted mb-2">{job.company} {job.location ? `• ${job.location}` : ''}</div>
-            <p className="project-desc">{job.description}</p>
+            <p className="card-subtitle mb-2">
+              {job.company} {job.location ? `• ${job.location}` : ''}
+            </p>
+            <p className="card-text">{job.description}</p>
             {job.skills && job.skills.length > 0 && (
-              <div className="mt-3 flex flex-wrap gap-2">
-                {job.skills.map((s) => (
-                  <span key={s} className="skill-badge">{s}</span>
+              <div className="flex-center-wrap mt-3">
+                {job.skills.map(s => (
+                  <span key={s} className="badge">{s}</span>
                 ))}
               </div>
             )}

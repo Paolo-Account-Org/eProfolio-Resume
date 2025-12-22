@@ -45,11 +45,32 @@ export default function Navbar() {
               </svg>
             </button>
             {open && (
-              <div role="menu" className="dropdown-menu rounded-md shadow-lg p-2 mt-2 min-w-[180px] right-0 absolute z-40">
-                <a role="menuitem" href="https://github.com/adamepaolo" target="_blank" rel="noopener noreferrer" className="block px-3 py-2 hover:bg-gray-100 rounded">Personal GitHub</a>
-                <a role="menuitem" href="https://github.com/paocent" target="_blank" rel="noopener noreferrer" className="block px-3 py-2 hover:bg-gray-100 rounded">College Github</a>
-              </div>
-            )}
+  <div 
+    role="menu" 
+    className="absolute right-0 mt-2 min-w-[200px] flex flex-col rounded-md border border-gray-700 bg-gray-900 p-1 shadow-2xl z-50"
+    style={{ display: 'flex', flexDirection: 'column' }} // Forces the vertical stack
+  >
+    <a 
+      role="menuitem" 
+      href="https://github.com/adamepaolo" 
+      target="_blank" 
+      rel="noopener noreferrer" 
+      className="block w-full px-4 py-3 text-sm text-gray-200 hover:bg-gray-800 hover:text-white rounded-sm transition-colors text-left"
+    >
+      Personal GitHub
+    </a>
+    <div className="border-t border-gray-700 my-1"></div> {/* Visual Divider Line */}
+    <a 
+      role="menuitem" 
+      href="https://github.com/paocent" 
+      target="_blank" 
+      rel="noopener noreferrer" 
+      className="block w-full px-4 py-3 text-sm text-gray-200 hover:bg-gray-800 hover:text-white rounded-sm transition-colors text-left"
+    >
+      College GitHub
+    </a>
+  </div>
+)}
           </div>
 
           <a
